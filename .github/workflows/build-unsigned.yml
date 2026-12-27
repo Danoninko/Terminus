@@ -36,6 +36,8 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
+            ARCHS=arm64e \
+            ONLY_ACTIVE_ARCH=NO \
             build | tee "$RUNNER_TEMP/xcodebuild.log"
 
       - name: Package unsigned IPA
@@ -43,7 +45,7 @@ jobs:
           APP="$RUNNER_TEMP/Build/Release-iphoneos/Terminus.app"
           test -d "$APP"
 
-          cp resources/read_s9_template.hwx resources/zero_s9_template.hwx "$APP/"
+          cp resources/read_s9_template.hwx resources/zero_s9_h18.hwx "$APP/"
 
           mkdir -p "$RUNNER_TEMP/Payload"
           ditto "$APP" "$RUNNER_TEMP/Payload/Terminus.app"

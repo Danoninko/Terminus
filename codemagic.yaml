@@ -27,6 +27,8 @@ workflows:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
+            ARCHS=arm64e \
+            ONLY_ACTIVE_ARCH=NO \
             build
 
           APP="$CM_BUILD_DIR/build/unsigned/Build/Release-iphoneos/Terminus.app"
@@ -34,7 +36,7 @@ workflows:
 
           # Make sure the new generated carriers are inside the app bundle.
           cp resources/read_s9_template.hwx "$APP/"
-          cp resources/zero_s9_template.hwx "$APP/"
+          cp resources/zero_s9_h18.hwx "$APP/"
 
           mkdir -p build/Payload
           ditto "$APP" build/Payload/Terminus.app
